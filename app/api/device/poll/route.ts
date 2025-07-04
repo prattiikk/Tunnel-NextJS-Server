@@ -94,11 +94,13 @@ export async function GET(request: NextRequest) {
             return NextResponse.json({
                 authenticated: true,
                 token: deviceCode.token,
-                user: {
-                    id: deviceCode.user.id,
-                    email: deviceCode.user.email,
-                    name: deviceCode.user.name,
-                },
+                user: deviceCode.user
+                    ? {
+                        id: deviceCode.user.id,
+                        email: deviceCode.user.email,
+                        name: deviceCode.user.name,
+                    }
+                    : null,
             }, { status: 200 })
         }
 
@@ -123,7 +125,9 @@ export async function GET(request: NextRequest) {
     } catch (error) {
         console.error("=== ERROR in device polling ===")
         console.error("Error details:", error)
-        console.error("Stack trace:", error.stack)
+        if (error instanceof Error) {
+            console.error("Stack trace:", error.stack)
+        }
         
         return NextResponse.json({ error: "Internal server error" }, { status: 500 })
     }

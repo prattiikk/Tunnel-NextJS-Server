@@ -1,10 +1,10 @@
-"use client"
-
+"use client";
+export const dynamic = "force-dynamic";
+import { Suspense } from "react";
 import { useState, useEffect } from "react"
 import type React from "react"
 import { useSession } from "next-auth/react"
 import { useSearchParams } from "next/navigation"
-
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -12,7 +12,8 @@ import { Label } from "@/components/ui/label"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Loader2 } from "lucide-react"
 
-export default function ActivatePage() {
+// Move your main logic here
+function ActivatePageInner() {
   const [code, setCode] = useState("")
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
@@ -21,7 +22,6 @@ export default function ActivatePage() {
   const { data: session, status } = useSession()
   const searchParams = useSearchParams()
 
-  // Automatically link device if code is in query and user is authenticated
   useEffect(() => {
     const code = searchParams.get("code")
     if (!code || status !== "authenticated") return
@@ -39,13 +39,11 @@ export default function ActivatePage() {
         const result = await res.json()
 
         if (!res.ok) {
-          console.error("Error linking device:", result.error)
           setError(result.error || "Failed to link device")
         } else {
           setSuccess("Device successfully linked!")
         }
       } catch (err) {
-        console.error("Failed to link device:", err)
         setError("Network error while linking device")
       }
     }
@@ -142,4 +140,13 @@ export default function ActivatePage() {
       </Card>
     </div>
   )
+}
+
+// Only wrap the inner component in Suspense here
+export default function ActivatePage() {
+  return (
+    <Suspense>
+      <ActivatePageInner />
+    </Suspense>
+  );
 }

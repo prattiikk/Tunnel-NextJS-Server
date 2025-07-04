@@ -1,7 +1,8 @@
-"use client"
+"use client";
+export const dynamic = "force-dynamic";
 import { useSearchParams } from "next/navigation"
 import { signIn, getProviders } from "next-auth/react"
-import { useEffect, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Github } from "lucide-react"
@@ -14,7 +15,7 @@ interface Provider {
     callbackUrl: string
 }
 
-export default function SignInPage() {
+function InnerSignInPage() {
     const [providers, setProviders] = useState<Record<string, Provider> | null>(null)
     const searchParams = useSearchParams()
     const callbackUrl = searchParams.get("callbackUrl") || "/auth/callback"
@@ -87,4 +88,12 @@ export default function SignInPage() {
             </Card>
         </div>
     )
+}
+
+export default function ActivatePage() {
+    return (
+        <Suspense>
+            <InnerSignInPage />
+        </Suspense>
+    );
 }

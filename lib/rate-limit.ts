@@ -8,7 +8,7 @@ export function rateLimit(
     limit = 10,
     windowMs = 60000, // 1 minute
 ): { success: boolean; remaining: number } {
-    const ip = request.ip || request.headers.get("x-forwarded-for") || "unknown"
+    const ip = request.headers.get("x-forwarded-for") || "unknown"
     const now = Date.now()
     const windowStart = now - windowMs
 

@@ -1,7 +1,7 @@
 // /app/api/activate/confirm/route.ts
 
 import { getServerSession } from "next-auth"
-import { authOptions } from "@/app/api/auth/[...nextauth]/route"
+import { authOptions } from "@/lib/authOptions"
 import { prisma } from "@/lib/prisma"
 import { NextResponse } from "next/server"
 
@@ -23,10 +23,20 @@ export async function POST(req: Request) {
     // Optional: generate token (you can generate JWT or a random one-time string)
     const token = crypto.randomUUID()
 
+    // Fetch the user from the database to get the user ID
+    const user = await prisma.user.findUnique({
+        where: { email: session.user.email! },
+        select: { id: true },
+    })
+
+    if (!user) {
+        return NextResponse.json({ error: "User not found" }, { status: 404 })
+    }
+
     await prisma.deviceAuthCode.update({
         where: { code },
         data: {
-            userId: session.user.id,
+            userId: user.id,
             token,
         },
     })

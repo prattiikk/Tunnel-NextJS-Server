@@ -86,11 +86,11 @@ export default function UserDashboard() {
                                 <CardDescription>{user.email}</CardDescription>
                             </CardHeader>
                             <CardContent className="space-y-4">
-                                <div className="flex items-center space-x-3 text-sm">
+                                {/* <div className="flex items-center space-x-3 text-sm">
                                     <User className="h-4 w-4 text-gray-500" />
                                     <span className="text-gray-600">User ID:</span>
                                     <code className="text-xs bg-gray-100 px-2 py-1 rounded">{user.id}</code>
-                                </div>
+                                </div> */}
 
                                 <div className="flex items-center space-x-3 text-sm">
                                     <Mail className="h-4 w-4 text-gray-500" />
