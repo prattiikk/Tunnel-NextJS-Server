@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Code is valid - create a response that includes redirect URL
-        const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3000"
+        const baseUrl = process.env.NEXT_PUBLIC_DEPLOYED_URL || "https://broitslivenow.vercel.app"
         console.log("code is valid and correct lets go for the auth page!")
         return NextResponse.json({
             valid: true,

@@ -5,7 +5,7 @@ import { rateLimit } from "@/lib/rate-limit"
 
 export async function POST(request: NextRequest) {
     // Rate limiting
-    const rateLimitResult = rateLimit(request, 5, 60000) // 5 requests per minute
+    const rateLimitResult = rateLimit(request, 100, 60000) // 5 requests per minute
     if (!rateLimitResult.success) {
         return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 })
     }
