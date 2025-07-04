@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
             },
         })
 
-        const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3000"
+        const baseUrl = process.env.DEPLOYED_URL;
 
         return NextResponse.json({
             code,
