@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
             },
         })
 
-        const baseUrl = process.env.DEPLOYED_URL;
+        const baseUrl = process.env.NEXT_PUBLIC_DEPLOYED_URL || "https://broitslivenow.vercel.app";
 
         return NextResponse.json({
             code,
