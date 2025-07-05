@@ -2,7 +2,7 @@
 
 import { signIn, getProviders } from "next-auth/react"
 import { useEffect, useState } from "react"
-import { useRouter, useSearchParams } from "next/navigation"
+import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Github } from "lucide-react"
@@ -19,7 +19,7 @@ interface Provider {
 export default function UserSignInPage() {
     const [providers, setProviders] = useState<Record<string, Provider> | null>(null)
     const [loading, setLoading] = useState(false)
-    const router = useRouter()
+
     const searchParams = useSearchParams()
     const callbackUrl = searchParams.get("callbackUrl") || "/user/dashboard"
     const error = searchParams.get("error")
@@ -138,12 +138,7 @@ export default function UserSignInPage() {
                         </p>
                     </div>
 
-                    <div className="text-center text-xs text-gray-500 mt-6">
-                        <p>Looking for device authentication?</p>
-                        <Link href="/activate" className="text-blue-600 hover:text-blue-500">
-                            Activate CLI Device
-                        </Link>
-                    </div>
+
                 </CardContent>
             </Card>
         </div>

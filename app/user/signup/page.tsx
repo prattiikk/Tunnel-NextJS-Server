@@ -2,7 +2,6 @@
 
 import { signIn, getProviders } from "next-auth/react"
 import { useEffect, useState } from "react"
-import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Github } from "lucide-react"
@@ -19,7 +18,6 @@ interface Provider {
 export default function UserSignUpPage() {
     const [providers, setProviders] = useState<Record<string, Provider> | null>(null)
     const [loading, setLoading] = useState(false)
-    const router = useRouter()
 
     useEffect(() => {
         const fetchProviders = async () => {
@@ -108,23 +106,6 @@ export default function UserSignUpPage() {
                                 Sign in here
                             </Link>
                         </p>
-                    </div>
-
-                    <div className="text-center text-xs text-gray-500 mt-6">
-                        <p>Need to authenticate a CLI device?</p>
-                        <Link href="/activate" className="text-blue-600 hover:text-blue-500">
-                            Device Authentication
-                        </Link>
-                    </div>
-
-                    <div className="text-center text-xs text-gray-500 mt-4 p-4 bg-gray-100 rounded-lg">
-                        <p className="font-medium mb-2">What you get:</p>
-                        <ul className="text-left space-y-1">
-                            <li>• Create and manage tunnels</li>
-                            <li>• Real-time analytics dashboard</li>
-                            <li>• Request monitoring and logs</li>
-                            <li>• Custom subdomain support</li>
-                        </ul>
                     </div>
                 </CardContent>
             </Card>
