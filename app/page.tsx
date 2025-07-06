@@ -1,38 +1,40 @@
-'use client';
+"use client"
 
-import { useSession } from 'next-auth/react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { useState } from 'react';
-import { Copy, CopyCheck, HomeIcon } from 'lucide-react';
+import type React from "react"
 
+import { signOut, useSession } from "next-auth/react"
+import Image from "next/image"
+import Link from "next/link"
+import { useState } from "react"
+import { Copy, CopyCheck, HomeIcon } from "lucide-react"
 
 export default function Home() {
-  const { data: session, status } = useSession();
-  const [step, setStep] = useState(0);
+  const { data: session, status } = useSession()
+  const [step, setStep] = useState(0)
 
   const goToInstallPage = () => {
-    setStep(1);
+    setStep(1)
+  }
+  const handleSignOut = async () => {
+    await signOut({ callbackUrl: "/" })
   }
 
-  // 1. Show a loader while NextAuth is resolving the session
-  if (status === 'loading') {
+  if (status === "loading") {
     return (
       <div className="flex h-screen items-center justify-center">
         <h1 className="text-xl">BroItsLive.com</h1>
       </div>
-    );
+    )
   }
+
   if (step == 1) {
     return <Install goHomeSetter={setStep} />
   }
 
-  // 2. Everything below renders once status is either authenticated or unauthenticated
-  const isAuthenticated = status === 'authenticated';
+  const isAuthenticated = status === "authenticated"
 
   return (
     <div className="grid min-h-screen grid-rows-[20px_1fr_20px] items-center justify-items-center gap-16 p-8 pb-20 font-[family-name:var(--font-geist-sans)] sm:p-20">
-
       <main className="row-start-2 flex flex-col items-center gap-8 sm:items-start">
         <h1 className="mb-4 text-3xl font-bold">BroItsLive</h1>
         <p className="mb-8 text-center text-lg text-gray-600 sm:text-left">
@@ -48,7 +50,13 @@ export default function Home() {
           </button>
 
           {isAuthenticated ? (
-            <h1 className="text-sm sm:text-base">Hello, {session?.user?.name}!</h1>
+            <button
+              className="flex h-10 items-center justify-center rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] sm:h-12 sm:px-5 sm:text-base"
+              onClick={handleSignOut}
+            >
+              logout
+            </button>
+
           ) : (
             <Link
               href="/user/signin"
@@ -64,38 +72,41 @@ export default function Home() {
             <Image src="/file.svg" alt="" width={16} height={16} aria-hidden />
             Docs
           </Link>
-          {isAuthenticated && <Link href="/user/dashboard" className="flex items-center gap-2 text-sm hover:underline hover:underline-offset-4">
-            <Image src="/window.svg" alt="" width={16} height={16} aria-hidden />
-            Dashboard
-          </Link>}
+          {isAuthenticated && (
+            <Link
+              href="/user/dashboard"
+              className="flex items-center gap-2 text-sm hover:underline hover:underline-offset-4"
+            >
+              <Image src="/window.svg" alt="" width={16} height={16} aria-hidden />
+              Dashboard
+            </Link>
+          )}
         </div>
       </main>
     </div>
-  );
+  )
 }
 
-
 type InstallProps = {
-  goHomeSetter: React.Dispatch<React.SetStateAction<number>>;
-};
-
+  goHomeSetter: React.Dispatch<React.SetStateAction<number>>
+}
 
 const Install = ({ goHomeSetter }: InstallProps) => {
-  const command = 'npm i bro'; // replace with your actual install command
+  const command = "npm i bro"
   const [copyClick, setCopyClicked] = useState(false)
+
   const goHome = () => {
-    goHomeSetter(0);
+    goHomeSetter(0)
   }
 
   const copyToClipboard = async () => {
     try {
-      await navigator.clipboard.writeText(command);
-      // alert('Copied to clipboard!');
-      setCopyClicked(true);
+      await navigator.clipboard.writeText(command)
+      setCopyClicked(true)
     } catch {
-      // alert('Failed to copy!');
+      // Failed to copy
     }
-  };
+  }
 
   return (
     <div className="grid min-h-screen grid-rows-[20px_1fr_20px] items-center justify-items-center gap-16 p-8 pb-20 font-[family-name:var(--font-geist-sans)] sm:p-20">
@@ -107,10 +118,7 @@ const Install = ({ goHomeSetter }: InstallProps) => {
 
         <div className="w-full max-w-[500px] rounded-lg bg-black text-white font-mono p-4 text-sm flex justify-between items-center">
           <code>{command}</code>
-          <button
-            onClick={copyToClipboard}
-            className="transition-all duration-300 ease-in-out"
-          >
+          <button onClick={copyToClipboard} className="transition-all duration-300 ease-in-out">
             <div className="flex items-center justify-center w-5 h-5">
               {copyClick ? (
                 <CopyCheck key="check" className="transition-all duration-300" />
@@ -125,17 +133,11 @@ const Install = ({ goHomeSetter }: InstallProps) => {
           Make sure you have Node.js installed. This will install the BroItsLive CLI.
         </p>
 
-        <div className='flex items-center gap-2 text-sm hover:underline hover:underline-offset-4'>
+        <div className="flex items-center gap-2 text-sm hover:underline hover:underline-offset-4">
           <HomeIcon width={16} height={16} aria-hidden />
-          <button
-            onClick={goHome}
-            className=""
-          >
-            Home
-          </button>
-
+          <button onClick={goHome}>Home</button>
         </div>
       </main>
     </div>
-  );
-};
+  )
+}
