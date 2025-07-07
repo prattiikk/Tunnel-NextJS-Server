@@ -1,8 +1,11 @@
 
 import Link from "next/link"
-import { ArrowLeft, Terminal, Globe, Shield, Zap } from "lucide-react"
+// import { ArrowLeft, Terminal, Globe, Shield, Zap } from "lucide-react"
+import { ArrowLeft } from "lucide-react";
+
 
 export default function DocsPage() {
+
   return (
     <div className="grid min-h-screen grid-rows-[20px_1fr_20px] items-center justify-items-center gap-16 p-8 pb-20 font-[family-name:var(--font-geist-sans)] sm:p-20">
       <main className="row-start-2 flex flex-col items-center gap-8 sm:items-start max-w-2xl">
@@ -16,38 +19,10 @@ export default function DocsPage() {
           <h1 className="text-3xl font-bold">Documentation</h1>
         </div>
 
-        {/* Quick Start */}
-        <section className="w-full space-y-6">
-          <h2 className="text-xl font-semibold">Quick Start</h2>
-
-          <div className="space-y-4">
-            <div>
-              <h3 className="font-medium mb-2">1. Install the CLI</h3>
-              <div className="rounded-lg bg-black text-white font-mono p-4 text-sm">
-                <code>npm install -g bro</code>
-              </div>
-            </div>
-
-            <div>
-              <h3 className="font-medium mb-2">2. Authenticate</h3>
-              <div className="rounded-lg bg-black text-white font-mono p-4 text-sm mb-2">
-                <code>bro auth</code>
-              </div>
-              <p className="text-gray-600 text-sm">Opens your browser to sign in</p>
-            </div>
-
-            <div>
-              <h3 className="font-medium mb-2">3. Start a tunnel</h3>
-              <div className="rounded-lg bg-black text-white font-mono p-4 text-sm mb-2">
-                <code>bro tunnel 3000</code>
-              </div>
-              <p className="text-gray-600 text-sm">Exposes your local server to the internet</p>
-            </div>
-          </div>
-        </section>
+    
 
         {/* Features */}
-        <section className="w-full space-y-6">
+        {/* <section className="w-full space-y-6">
           <h2 className="text-xl font-semibold">Features</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="flex gap-3 p-4 rounded-lg border border-black/[.08] bg-white">
@@ -82,7 +57,7 @@ export default function DocsPage() {
               </div>
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* Commands */}
         <section className="w-full space-y-6">
@@ -93,12 +68,18 @@ export default function DocsPage() {
               <p className="text-sm text-gray-600 mt-1">Authenticate with your account</p>
             </div>
             <div className="rounded-lg bg-gray-50 p-4">
-              <code className="font-mono text-sm font-medium">bro tunnel &lt;port&gt;</code>
+              <code className="font-mono text-sm font-medium">bro expose --port &lt;port&gt; --name &lt;name&gt; </code>
               <p className="text-sm text-gray-600 mt-1">Create a tunnel to your local server</p>
+              <p className="text-sm text-gray-600 mt-1"> --name : Unique identifier for your tunnels for better management</p>
+              <p className="text-sm text-gray-600 mt-1"> --description (Optional) : description</p>
             </div>
             <div className="rounded-lg bg-gray-50 p-4">
-              <code className="font-mono text-sm font-medium">bro list</code>
-              <p className="text-sm text-gray-600 mt-1">List all your active tunnels</p>
+              <code className="font-mono text-sm font-medium">bro staus</code>
+              <p className="text-sm text-gray-600 mt-1">check your authentication status</p>
+            </div>
+            <div className="rounded-lg bg-gray-50 p-4">
+              <code className="font-mono text-sm font-medium">bro logout</code>
+              <p className="text-sm text-gray-600 mt-1">logout</p>
             </div>
             <div className="rounded-lg bg-gray-50 p-4">
               <code className="font-mono text-sm font-medium">bro help</code>
@@ -119,7 +100,7 @@ export default function DocsPage() {
             <div>
               <span className="text-gray-400"># Create a tunnel</span>
             </div>
-            <div>bro tunnel 3000</div>
+            <div>bro expose --port 3000 --name &apos;server&apos;</div>
             <div></div>
             <div>
               <span className="text-gray-400"># Your app is now live!</span>
