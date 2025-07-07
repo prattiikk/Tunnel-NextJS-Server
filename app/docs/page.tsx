@@ -4,8 +4,8 @@ import Link from "next/link"
 import { ArrowLeft } from "lucide-react";
 
 
-export default function DocsPage() {
 
+export default function DocsPage() {
   return (
     <div className="grid min-h-screen grid-rows-[20px_1fr_20px] items-center justify-items-center gap-16 p-8 pb-20 font-[family-name:var(--font-geist-sans)] sm:p-20">
       <main className="row-start-2 flex flex-col items-center gap-8 sm:items-start max-w-2xl">
@@ -19,7 +19,7 @@ export default function DocsPage() {
           <h1 className="text-3xl font-bold">Documentation</h1>
         </div>
 
-    
+
 
         {/* Features */}
         {/* <section className="w-full space-y-6">
@@ -107,9 +107,19 @@ export default function DocsPage() {
             </div>
           </div>
         </section>
+        <div className="mt-8 flex flex-col items-center gap-6 sm:flex-row">
+          {/* <button onClick={goHome} className="flex items-center gap-2 text-sm hover:underline hover:underline-offset-4">
+            <HomeIcon width={16} height={16} aria-hidden />
+            Home
+          </button> */}
+          {/* <Link href="/docs" className="flex items-center gap-2 text-sm hover:underline hover:underline-offset-4">
+            <Image src="/file.svg" alt="" width={16} height={16} aria-hidden />
+            Quick Start
+          </Link> */}
+        </div>
 
         {/* Support */}
-        <section className="w-full space-y-4 border-t border-gray-200 pt-8">
+        {/* <section className="w-full space-y-4 border-t border-gray-200 pt-8">
           <h2 className="text-xl font-semibold">Need Help?</h2>
           <div className="rounded-lg bg-gray-50 p-4">
             <p className="text-gray-600 mb-3">Get in touch if you need assistance:</p>
@@ -133,7 +143,7 @@ export default function DocsPage() {
               </p>
             </div>
           </div>
-        </section>
+        </section> */}
       </main>
     </div>
   )

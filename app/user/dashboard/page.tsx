@@ -4,7 +4,7 @@ import { signOut, useSession } from "next-auth/react"
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { ArrowLeft, LogOut } from "lucide-react"
+import { ArrowLeft, HomeIcon, LogOut } from "lucide-react"
 import Image from "next/image"
 
 type SummaryData = {
@@ -263,6 +263,16 @@ export default function DashboardPage() {
                         </div>
                     )}
                 </section>
+                <div className="mt-8 flex flex-col items-center gap-6 sm:flex-row">
+                    <Link href="/" className="flex items-center gap-2 text-sm hover:underline hover:underline-offset-4">
+                        <HomeIcon width={16} height={16} aria-hidden />
+                        Home
+                    </Link>
+                    <Link href="/docs" className="flex items-center gap-2 text-sm hover:underline hover:underline-offset-4">
+                        <Image src="/file.svg" alt="" width={16} height={16} aria-hidden />
+                        Docs
+                    </Link>
+                </div>
             </main>
         </div>
     )
