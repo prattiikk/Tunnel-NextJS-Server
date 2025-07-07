@@ -9,7 +9,7 @@ import { useState } from "react"
 import { Copy, CopyCheck, HomeIcon } from "lucide-react"
 
 export default function Home() {
-  const { data: session, status } = useSession()
+  const { status } = useSession()
   const [step, setStep] = useState(0)
 
   const goToInstallPage = () => {
@@ -93,6 +93,7 @@ type InstallProps = {
 
 const Install = ({ goHomeSetter }: InstallProps) => {
   const command = "npm i bro"
+  const { status } = useSession();
   const [copyClick, setCopyClicked] = useState(false)
 
   const goHome = () => {
@@ -107,6 +108,7 @@ const Install = ({ goHomeSetter }: InstallProps) => {
       // Failed to copy
     }
   }
+  const isAuthenticated = status === "authenticated"
 
   return (
     <div className="grid min-h-screen grid-rows-[20px_1fr_20px] items-center justify-items-center gap-16 p-8 pb-20 font-[family-name:var(--font-geist-sans)] sm:p-20">
@@ -133,11 +135,26 @@ const Install = ({ goHomeSetter }: InstallProps) => {
           Make sure you have Node.js installed. This will install the BroItsLive CLI.
         </p>
 
-        <div className="flex items-center gap-2 text-sm hover:underline hover:underline-offset-4">
-          <HomeIcon width={16} height={16} aria-hidden />
-          <button onClick={goHome}>Home</button>
+        <div className="mt-8 flex flex-col items-center gap-6 sm:flex-row">
+          <Link href="/docs" className="flex items-center gap-2 text-sm hover:underline hover:underline-offset-4">
+            <HomeIcon width={16} height={16} aria-hidden />
+            <button onClick={goHome}>Home</button>
+          </Link>
+          <Link href="/docs" className="flex items-center gap-2 text-sm hover:underline hover:underline-offset-4">
+            <Image src="/file.svg" alt="" width={16} height={16} aria-hidden />
+            Docs
+          </Link>
+          {isAuthenticated && (
+            <Link
+              href="/user/dashboard"
+              className="flex items-center gap-2 text-sm hover:underline hover:underline-offset-4"
+            >
+              <Image src="/window.svg" alt="" width={16} height={16} aria-hidden />
+              Dashboard
+            </Link>
+          )}
         </div>
-      </main>
-    </div>
+      </main >
+    </div >
   )
 }
