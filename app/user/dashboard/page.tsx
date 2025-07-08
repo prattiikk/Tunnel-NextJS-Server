@@ -247,11 +247,14 @@ export default function DashboardPage() {
                                             >
                                                 {log.method}
                                             </span>
+                                            <span className="text-black text-xs mx-1">{log.clientIp}</span>
                                             <span className={`text-xs font-medium ${getStatusColor(log.statusCode)}`}>{log.statusCode}</span>
+
                                         </div>
                                         <span className="text-xs text-gray-500">{new Date(log.timestamp).toLocaleTimeString()}</span>
                                     </div>
                                     <div className="flex items-center justify-between">
+
                                         <span className="font-mono text-xs text-gray-700 truncate flex-1 mr-2">{log.path}</span>
                                         <div className="flex items-center gap-2 text-xs text-gray-500">
                                             <span>{log.responseTime}ms</span>

@@ -57,6 +57,7 @@ export async function GET() {
                 country: true
             },
         });
+        console.log("logs ----- ", logs)
 
         return NextResponse.json({ logs });
     } catch (error) {
